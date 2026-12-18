@@ -2,6 +2,21 @@
 
 A Windows script that, from a PC with an Android phone plugged in over USB, repeatedly sends your armies to attack one city (typically your own farm) in Age of Z Origins. It needs nothing else: it uses PowerShell (built into Windows) and `adb` (the script downloads it from Google if missing).
 
+## What this is, in the game
+**Age of Z Origins** (a mobile zombie-apocalypse strategy game, Android package `com.camelgames.aoz`) lets players raid each other's cities: you send an army on a *march* to a city on the world map, it fights, and the winner loots part of the resources (food, oil, iron, rare earth) that the target has not protected. A common tactic is the **farm**: a second, low-level account of your own (or of a friend or alliance mate) that gathers and stores resources, and that your main account then attacks over and over to move the stock to the main city.
+
+Doing this by hand is slow and repetitive. Each raid needs the same sequence of taps: tap the farm city on the map, wait for its menu, press **Attack**, pick the troops on the march screen, press **March**, then wait for the army to walk there, fight and come back before it can go again. With several armies you keep doing it every few seconds for a long time.
+
+**This script automates exactly that loop on one fixed target city:**
+1. taps the city, waits until its menu is really open, presses **Attack**;
+2. on the troop screen unticks the three hero cards (they carry no loot and lose energy with repeated attacks) and presses **March**;
+3. waits for the free armies to return, using the march time you give it, and repeats, using several armies in turn (1 to 5) so that new marches leave as soon as troops are free;
+4. keeps the phone screen (and the game's own screensaver) and the PC awake for the whole run, and stops on its own if something unexpected is on screen.
+
+**What it does NOT do:** it does not read the city's resources (it cannot know when the farm is empty), it does not move the map, heal troops, gather, join events or play the game in any other way, and it cannot loot what the target's warehouse protects. It works through the screen (adb taps and screenshots) and never touches the game's files, memory or network traffic.
+
+**Typical use:** main account and farm on two accounts you own (or with the owner's agreement), the farm city centred on the map, the script left running while the armies shuttle back and forth. It has also been run on two phones at once (one window per phone, `-Serial`).
+
 ## DISCLAIMER - read before use
 - **Unofficial tool.** Not made, endorsed or supported by the game's developers or publisher.
 - **Account risk.** Automating a game may violate its Terms of Service and can lead to warnings, penalties or a ban. The risk is yours.
