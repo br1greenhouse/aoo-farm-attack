@@ -1,0 +1,36 @@
+# AOO Farm Attack - settings (optional)
+# Lines starting with # are comments. Change only the numbers after the = sign.
+#
+# The script taps TWO points that depend on the map. In the check screenshot you see them as circles:
+#
+#   POINT 1 - CITY    (RED circle)    the target city on the map
+#   POINT 2 - ATTACK  (GREEN circle)  the "Attack" button of the city menu
+#
+# Each point has its own offset. Use them if a circle is not exactly on its target
+# (different phone, graphics or zoom). 0 = no change.
+#
+# IMPORTANT: these are SCREEN directions, not the X/Y map coordinates of the game:
+#
+#   X offset  positive number = move the point to the RIGHT     negative = to the LEFT
+#   Y offset  positive number = move the point DOWN             negative = UP
+#
+#            -Y (up)
+#               ^
+#   -X (left) <-+-> +X (right)
+#               v
+#            +Y (down)
+#
+# Unit: pixels on a 1080 x 2340 screen (the script scales them for other screens).
+# The circles are about 90 px wide, so you can use them as a ruler.
+# Example: the RED circle is about 50 px ABOVE the city center       -> CityOffsetY=50
+# Example: the GREEN circle is about 30 px to the LEFT of the button -> AttackOffsetX=30
+# Allowed values: -400 to 400. Typical values: between -100 and 100.
+# After changing the file, start the script again and check the circles once more.
+
+# --- POINT 1: CITY (red circle) ---
+CityOffsetX=20
+CityOffsetY=20
+
+# --- POINT 2: ATTACK button (green circle) ---
+AttackOffsetX=0
+AttackOffsetY=3

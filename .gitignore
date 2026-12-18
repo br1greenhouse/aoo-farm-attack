@@ -1,0 +1,6 @@
+*.log
+STOP.txt
+*.zip
+*.png
+adb/
+platform-tools/
