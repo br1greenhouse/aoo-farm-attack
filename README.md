@@ -1,6 +1,26 @@
 # AOO Farm Attack - repeated attacks on one city
 
+**Stop tapping the same five buttons for an hour. Let your PC move your farm's resources to your main city while you do something else.**
+
 A Windows script that, from a PC with an Android phone plugged in over USB, repeatedly sends your armies to attack one city (typically your own farm) in Age of Z Origins. It needs nothing else: it uses PowerShell (built into Windows) and `adb` (the script downloads it from Google if missing).
+
+[**Download the latest release**](../../releases/latest) - unzip, double-click `Start-AOO-Farm-Attack.bat`, follow the on-screen steps.
+
+## Why you may want it
+- **Saves hours of tapping.** Raiding a farm is the same tap sequence every few seconds. The script does it for you, for as long as you want.
+- **Uses all your armies.** With 1 to 5 armies out, it launches a new march as soon as troops are back, so none of them sit idle.
+- **Nothing to install.** Windows 10/11 and an Android phone with a USB cable are enough. No Python, no root, no mods.
+- **Safe by design.** First run is a single attack you can watch. Before every tap it checks that the game is on screen, it asks you to confirm where it will tap (red and green circles on a screenshot), and it stops by itself if anything unexpected shows up. You can stop it any time with `Q`.
+- **Keeps everything awake.** Phone screen, the game's own screensaver and the PC stay on, so a long run is not interrupted.
+- **Tuned for you.** Works on other phone sizes with a short guided calibration, and `config.txt` lets you nudge the tap points by a few pixels.
+- **Two phones, two accounts.** Run one window per phone with `-Serial`.
+
+## Quick start (3 steps)
+1. Enable **USB debugging** on the phone and plug it in.
+2. In the game, open the world map, go to the farm's X, Y so the city is centred, tap it > Attack, read the march time, then press Back.
+3. Double-click `Start-AOO-Farm-Attack.bat`, press `Y` to accept the risks, answer the few questions (**use 1 attack the first time**) and confirm the two check screenshots.
+
+Details, safety rules and troubleshooting are below.
 
 ## What this is, in the game
 **Age of Z Origins** (a mobile zombie-apocalypse strategy game, Android package `com.camelgames.aoz`) lets players raid each other's cities: you send an army on a *march* to a city on the world map, it fights, and the winner loots part of the resources (food, oil, iron, rare earth) that the target has not protected. A common tactic is the **farm**: a second, low-level account of your own (or of a friend or alliance mate) that gathers and stores resources, and that your main account then attacks over and over to move the stock to the main city.
